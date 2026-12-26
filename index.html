@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expediente 27-12</title>
+<meta name="claude:search" content="Página de aniversario con forma de expediente confidencial de detective. Se abre con una clave, y luego se recorren evidencias: conversaciones recreadas como burbujas de chat, preguntas de opción múltiple, una foto que se desenfoca y una nota escrita a mano, hasta llegar al cierre del caso con la pista de un regalo. Juego de recuerdos de pareja, estilo carpeta manila y máquina de escribir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* Plan: un solo mundo visual (sin tema claro/oscuro): escritorio oscuro, carpeta manila encima,
+   hojas mecanografiadas dentro. El único gesto fuerte es el sello rojo; lo demás se queda quieto. */
+:root{
+  color-scheme:light;
+  --escritorio:#1c2522; --manila:#dcc084; --manila-sombra:#b99a5b; --hoja:#f3eee0;
+  --tinta:#23201b; --tinta-suave:#6a6252; --sello:#b0271f; --el:#1f4b4a; --regla:#d9d0b8;
+  --f-maquina:"Special Elite","Courier Prime","Courier New",monospace;
+  --f-texto:"Courier Prime","Courier New",monospace;
+  --f-mano:"Caveat","Segoe Script",cursive;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--escritorio);color:var(--tinta);font:16px/1.5 var(--f-texto);
+  background-image:radial-gradient(circle at 50% 0,#2a3632 0,var(--escritorio) 60%)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.mesa{min-height:100%;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px 40px}
+.sello{display:inline-block;font-family:var(--f-maquina);color:var(--sello);border:3px solid var(--sello);
+  padding:4px 12px 1px;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-7deg);
+  border-radius:4px;opacity:.86;mix-blend-mode:multiply}
+.sello.golpe{animation:golpe .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes golpe{from{transform:rotate(-7deg) scale(2.6);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:.86}}
+.btn{font-family:var(--f-maquina);background:var(--tinta);color:var(--hoja);border:0;border-radius:3px;
+  padding:13px 18px 10px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.linea{background:transparent;color:var(--tinta);border:2px solid var(--tinta)}
+</style>
+</head>
+<body>
+<div class="mesa">
+
+<!-- ============ PORTADA / CLAVE ============ -->
+<style>
+.carpeta{position:relative;width:100%;max-width:440px;background:var(--manila);border-radius:4px 10px 6px 6px;
+  padding:34px 24px 28px;margin-top:26px;box-shadow:0 2px 0 var(--manila-sombra),0 18px 40px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;gap:20px}
+.carpeta::before{content:"";position:absolute;left:0;top:-26px;width:46%;height:27px;background:var(--manila);
+  border-radius:8px 14px 0 0}
+.carpeta .pestana{position:absolute;left:16px;top:-21px;font-family:var(--f-maquina);font-size:.8rem;letter-spacing:.1em}
+.carpeta h1{font-family:var(--f-maquina);font-weight:400;font-size:2.3rem;line-height:1.05;margin:0;text-wrap:balance}
+.carpeta h1 small{display:block;font-size:.85rem;letter-spacing:.2em;color:var(--tinta-suave);margin-bottom:8px}
+.ficha{border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta);padding:12px 0;display:grid;gap:4px;font-size:.92rem}
+.ficha b{font-weight:700}
+.portada-sello{align-self:flex-end;font-size:1.25rem;margin:-4px 6px 0 0}
+#form-clave{display:flex;flex-direction:column;gap:10px}
+#form-clave label{font-family:var(--f-maquina);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+#clave{width:100%;background:var(--hoja);border:2px solid var(--tinta);border-radius:3px;padding:14px 10px 10px;
+  font-family:var(--f-maquina);font-size:1.7rem;letter-spacing:.35em;text-align:center}
+#clave.mal{animation:tiembla .35s}
+@keyframes tiembla{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+#aviso-clave{min-height:1.4em;margin:0;font-size:.9rem;color:var(--sello)}
+.pista-mano{font-family:var(--f-mano);font-size:1.35rem;line-height:1.2;margin:0;transform:rotate(-1.5deg)}
+.muestra{font-size:.75rem;color:var(--tinta-suave);border:1px dashed var(--tinta-suave);padding:3px 8px;border-radius:3px;align-self:flex-start}
+</style>
+<section class="carpeta" id="portada" aria-labelledby="titulo-portada">
+  <span class="pestana">CASO N.º 27-12</span>
+  <h1 id="titulo-portada"><small>ARCHIVO PERSONAL</small>Expediente 27-12</h1>
+  <div class="ficha">
+    <span><b>Asignado a:</b> Agente Yurelys Ramirez</span>
+    <span><b>Abierto el:</b> 27 de diciembre de 2024</span>
+    <span><b>Estado:</b> sin resolver</span>
+  </div>
+  <span class="sello portada-sello">Confidencial</span>
+  <form id="form-clave" autocomplete="off">
+    <label for="clave">Clave de acceso</label>
+    <input id="clave" name="clave" type="text" maxlength="12" autocapitalize="characters" spellcheck="false" aria-describedby="aviso-clave">
+    <p id="aviso-clave" role="status"></p>
+    <button class="btn" type="submit">Abrir expediente</button>
+  </form>
+  <p class="pista-mano">Solo el camino correcto del laberinto te da la clave.</p>
+  <span class="muestra" id="clave-muestra" hidden></span>
+</section>
+
+<!-- ============ EXPEDIENTE ABIERTO ============ -->
+<style>
+.expediente{width:100%;max-width:460px;display:flex;flex-direction:column}
+.pestanas{display:flex;gap:4px;padding:0 10px;overflow-x:auto}
+.pestanas button{font-family:var(--f-maquina);font-size:.85rem;background:var(--manila-sombra);border:0;cursor:pointer;
+  padding:8px 12px 4px;border-radius:7px 7px 0 0;color:var(--tinta);flex:0 0 auto}
+.pestanas button[aria-current="true"]{background:var(--hoja)}
+.pestanas button:disabled{opacity:.4;cursor:default}
+.hoja{background:var(--hoja);border-radius:3px;padding:24px 20px 22px;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;gap:18px;min-height:420px;
+  background-image:linear-gradient(var(--regla) 1px,transparent 1px);background-size:100% 28px;background-position:0 12px}
+.hoja>*{background:var(--hoja)}
+.cab{display:flex;flex-direction:column;gap:2px;border-bottom:2px solid var(--tinta);padding-bottom:10px}
+.cab .num{font-family:var(--f-maquina);font-size:.8rem;letter-spacing:.14em;color:var(--tinta-suave);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cab h2{font-family:var(--f-maquina);font-weight:400;font-size:1.45rem;line-height:1.15;margin:4px 0 0;text-wrap:balance}
+.cab .ej{color:var(--sello)}
+.parrafo{margin:0;max-width:60ch}
+.mano{font-family:var(--f-mano);font-size:1.5rem;line-height:1.25;margin:0;transform:rotate(-1deg)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.acciones .btn{flex:1 1 140px}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.burbuja{max-width:82%;padding:9px 12px 7px;border-radius:14px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:.95rem;line-height:1.35;animation:entra .28s ease-out both;overflow-wrap:anywhere}
+.burbuja time{display:block;font-size:.68rem;opacity:.65;text-align:right;margin-top:2px}
+.burbuja.el{align-self:flex-end;background:var(--el);color:#f1f5f2;border-bottom-right-radius:3px}
+.burbuja.ella{align-self:flex-start;background:#fff;border:1px solid var(--regla);border-bottom-left-radius:3px}
+.burbuja.hueco{border:2px dashed var(--sello);background:transparent;color:var(--sello);font-family:var(--f-maquina)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* preguntas */
+.pregunta{font-family:var(--f-maquina);font-size:1.05rem;margin:0}
+.opciones{display:grid;gap:8px}
+.opciones button{text-align:left;background:#fff;border:2px solid var(--tinta);border-radius:3px;padding:11px 12px 9px;cursor:pointer}
+.opciones button.no{border-color:var(--sello);color:var(--sello);text-decoration:line-through;opacity:.7}
+.opciones button.si{background:var(--el);border-color:var(--el);color:#f1f5f2}
+.veredicto{min-height:1.5em;margin:0;font-size:.92rem}
+.frase{font-family:var(--f-mano);font-size:2rem;line-height:1.15;margin:0;text-align:center;padding:10px 0}
+/* foto */
+.foto{position:relative;background:#fff;padding:10px 10px 34px;box-shadow:0 3px 10px rgba(0,0,0,.25);transform:rotate(-2deg);align-self:center;width:min(100%,300px)}
+.foto .img{aspect-ratio:4/3;width:100%;display:grid;place-items:center;font-family:var(--f-maquina);color:#fff;font-size:.9rem;letter-spacing:.1em;
+  background:repeating-linear-gradient(45deg,#4c6b68 0 14px,#3d5a58 14px 28px);filter:blur(14px);transition:filter 1.2s ease;overflow:hidden}
+.foto img.img{object-fit:cover;display:block}
+.foto img.img{aspect-ratio:3/4}
+.cita{display:block;font-size:.78rem;opacity:.75;border-left:3px solid currentColor;padding-left:6px;margin-bottom:4px}
+.saltar{align-self:center;background:none;border:0;text-decoration:underline;cursor:pointer;font-size:.85rem;color:var(--tinta-suave);padding:6px}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.extras img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff;padding:4px;box-shadow:0 2px 6px rgba(0,0,0,.25);display:block}
+.foto.vista .img{filter:none}
+.foto figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-family:var(--f-mano);font-size:1.2rem}
+figure{margin:0}
+/* cierre */
+.cierre-sello{font-size:1.7rem;align-self:center;margin:8px 0}
+.dato{font-family:var(--f-maquina);font-size:2.6rem;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.dato small{display:block;font-size:.85rem;letter-spacing:.12em;color:var(--tinta-suave);margin-top:6px}
+.pista-caja{border:2px dashed var(--tinta);padding:14px;display:flex;flex-direction:column;gap:6px}
+.pista-caja b{font-family:var(--f-maquina);font-weight:400;letter-spacing:.1em;font-size:.8rem}
+</style>
+<main class="expediente" id="expediente" hidden>
+  <nav class="pestanas" id="pestanas" aria-label="Evidencias"></nav>
+  <article class="hoja" id="hoja" aria-live="polite"></article>
+</main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
